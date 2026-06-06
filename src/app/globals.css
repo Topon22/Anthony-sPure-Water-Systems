@@ -43,6 +43,7 @@
   --radius-xl: calc(var(--radius) + 4px);
   --color-ocean: #1A3F6F;
   --color-ocean-light: #2A5A9F;
+  --color-ocean-dark: #0F2A4F;
   --color-aqua: #3AAFCC;
   --color-aqua-light: #5CC8E4;
   --color-teal: #2BBFA4;
@@ -99,71 +100,192 @@
 }
 
 /* Custom scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: #EBF3F8; border-radius: 3px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #3AAFCC; border-radius: 3px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #1A3F6F; }
+
+/* ── Water particle canvas ── */
+.water-particles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+
+/* ── Glassmorphism cards ── */
+.glass-card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.2);
 }
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: #EBF3F8;
-  border-radius: 3px;
+.glass-card-dark {
+  background: rgba(26,63,111,0.65);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.1);
 }
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #3AAFCC;
-  border-radius: 3px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #1A3F6F;
+.glass-card-light {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 8px 32px rgba(26,63,111,0.08);
 }
 
-/* Wave animation */
-@keyframes wave {
-  0% { transform: translateX(0) translateY(0); }
-  50% { transform: translateX(-25%) translateY(-3px); }
-  100% { transform: translateX(0) translateY(0); }
+/* ── Animated gradient backgrounds ── */
+.gradient-animate {
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+/* ── Wave animations ── */
+@keyframes wave1 { 0% { transform: translateX(0) translateY(0); } 50% { transform: translateX(-25%) translateY(-3px); } 100% { transform: translateX(0) translateY(0); } }
+@keyframes wave2 { 0% { transform: translateX(0) translateY(0); } 50% { transform: translateX(25%) translateY(3px); } 100% { transform: translateX(0) translateY(0); } }
+.animate-wave-1 { animation: wave1 7s ease-in-out infinite; }
+.animate-wave-2 { animation: wave2 9s ease-in-out infinite; }
+
+/* ── Float animation ── */
+@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+@keyframes floatSlow { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+.animate-float-delayed { animation: float 4s ease-in-out infinite 1s; }
+
+/* ── Ripple effects ── */
+@keyframes ripple { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(3); opacity: 0; } }
+@keyframes rippleSmall { 0% { transform: scale(0.8); opacity: 0.3; } 100% { transform: scale(2); opacity: 0; } }
+.animate-ripple { animation: ripple 2.5s ease-out infinite; }
+.animate-ripple-delayed { animation: ripple 2.5s ease-out infinite 0.8s; }
+
+/* ── Water droplet ── */
+@keyframes droplet { 0% { transform: translateY(-60px) scale(0.6); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+.animate-droplet { animation: droplet 1s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+
+/* ── Pulse glow ── */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(58,175,204,0.2); }
+  50% { box-shadow: 0 0 40px rgba(58,175,204,0.4); }
+}
+.animate-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+/* ── Shimmer effect ── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
 }
 
-@keyframes ripple {
-  0% { transform: scale(1); opacity: 0.4; }
-  100% { transform: scale(2.5); opacity: 0; }
+/* ── Water fill animation ── */
+@keyframes waterFill {
+  0% { height: 0%; opacity: 0; }
+  100% { height: 100%; opacity: 1; }
 }
 
-@keyframes countUp {
-  from { opacity: 0; transform: translateY(20px); }
+/* ── Typing cursor ── */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.animate-blink { animation: blink 1s step-end infinite; }
+
+/* ── Bounce subtle ── */
+@keyframes bounceSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-bounce-soft { animation: bounceSoft 2s ease-in-out infinite; }
+
+/* ── Rotation ── */
+@keyframes spinSlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spinSlow 20s linear infinite; }
+
+/* ── Section transitions ── */
+section { scroll-margin-top: 80px; }
+
+/* ── 3D card perspective ── */
+.perspective-1000 { perspective: 1000px; }
+.preserve-3d { transform-style: preserve-3d; }
+
+/* ── Animated underline ── */
+.animated-underline {
+  position: relative;
+  display: inline-block;
+}
+.animated-underline::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 50%;
+  background: linear-gradient(90deg, #3AAFCC, #2BBFA4);
+  transition: width 0.4s ease, left 0.4s ease;
+  border-radius: 2px;
+}
+.animated-underline:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ── Service card hover effects ── */
+.service-card-hover {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.service-card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(26,63,111,0.15), 0 0 0 1px rgba(58,175,204,0.1);
+}
+
+/* ── Parallax layer ── */
+.parallax-layer { will-change: transform; transition: transform 0.1s linear; }
+
+/* ── Text gradient ── */
+.text-gradient-water {
+  background: linear-gradient(135deg, #3AAFCC 0%, #2BBFA4 50%, #5CC8E4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Scroll progress indicator ── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3AAFCC, #2BBFA4);
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ── Stagger children animation helper ── */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: staggerIn 0.5s ease forwards;
+}
+@keyframes staggerIn {
   to { opacity: 1; transform: translateY(0); }
 }
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
 
-.animate-wave {
-  animation: wave 6s ease-in-out infinite;
+/* ── Magnetic button effect ── */
+.magnetic-btn {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+/* ── Water caustics overlay ── */
+@keyframes caustics {
+  0% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.5; transform: scale(1.1) rotate(180deg); }
+  100% { opacity: 0.3; transform: scale(1) rotate(360deg); }
 }
-
-.animate-ripple {
-  animation: ripple 2s ease-out infinite;
-}
-
-.animate-count-up {
-  animation: countUp 0.6s ease-out forwards;
-}
-
-/* Water droplet animation */
-@keyframes droplet {
-  0% { transform: translateY(-100%) scale(0.8); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: translateY(0) scale(1); opacity: 1; }
-}
-
-.animate-droplet {
-  animation: droplet 0.8s ease-out forwards;
-}
-
-/* Smooth section transitions */
-section {
-  scroll-margin-top: 80px;
-}
+.animate-caustics { animation: caustics 15s linear infinite; }
