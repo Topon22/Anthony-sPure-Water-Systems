@@ -36,19 +36,35 @@ yarn-error.log*
 # vercel
 .vercel
 
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local development files
 local-*
 .claude
 .z-ai-config
 *.log
 dev.log
 dev.out.log
-test
-prompt
-
 server.log
-# Skills directory
+
+# sandbox/dev-only files
 /skills/
+/mini-services/
+/examples/
+/download/
+/upload/
+/db/
+Caddyfile
+worklog.md
+
+# research/data files
+*.json
+!package.json
+!tsconfig.json
+!components.json
+!bun.lock
+
+# screenshots
+screenshot-*.png

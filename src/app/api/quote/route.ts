@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { db } from '@/lib/db';
 
 export async function POST(request: NextRequest) {
   try {
@@ -14,28 +15,30 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // In a real application, this would:
-    // 1. Send an email notification
-    // 2. Store in a CRM/database
-    // 3. Send an SMS confirmation
-    
-    // For now, log the quote request
-    console.log('=== New Quote Request ===');
-    console.log('Property Type:', propertyType);
-    console.log('Concerns:', concerns);
-    console.log('Services:', services);
-    console.log('Name:', name);
-    console.log('Phone:', phone);
-    console.log('Email:', email);
-    console.log('Address:', address);
-    console.log('Message:', message);
-    console.log('========================');
+    // Save the quote request to the database
+    const quote = await db.quote.create({
+      data: {
+        propertyType: propertyType || null,
+        concerns: Array.isArray(concerns) ? concerns.join(', ') : concerns || null,
+        services: Array.isArray(services) ? services.join(', ') : services || null,
+        name,
+        phone,
+        email: email || null,
+        address: address || null,
+        message: message || null,
+      },
+    });
 
-    return NextResponse.json({ success: true, message: 'Quote request received' });
-  } catch {
+    return NextResponse.json({
+      success: true,
+      message: 'Quote request received',
+      id: quote.id,
+    });
+  } catch (error) {
+    console.error('Quote submission error:', error);
     return NextResponse.json(
-      { error: 'Invalid request body' },
-      { status: 400 }
+      { error: 'Failed to process quote request' },
+      { status: 500 }
     );
   }
 }
